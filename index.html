@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff6f5">
+
+    <title>words & wonder — a little world of words</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- Used to download quote cards as PNG images -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Decorative background -->
+    <div class="background-decoration decoration-one">✿</div>
+    <div class="background-decoration decoration-two">♡</div>
+    <div class="background-decoration decoration-three">✧</div>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            <span class="logo-flower">✿</span>
+            words <span>&</span> wonder
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#explore" class="nav-link">Explore</a>
+            <a href="#favorites" class="nav-link">My favorites ♡</a>
+            <a href="#create" class="nav-link">Create</a>
+        </nav>
+
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+    </header>
+
+
+    <!-- HERO -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-decoration left-decoration">❀</div>
+            <div class="hero-decoration right-decoration">♡</div>
+
+            <p class="hero-label">A LITTLE WORLD OF WORDS & FEELINGS</p>
+
+            <h1>
+                Words have magic.<br>
+                <em>Let them find you.</em>
+            </h1>
+
+            <p class="hero-description">
+                For the dreamers, the lovers, the overthinkers
+                and everyone who feels a little too much.
+            </p>
+
+            <a href="#explore" class="hero-button">
+                Find your words <span>♡</span>
+            </a>
+
+            <div class="hero-bottom">
+                <span>made with love</span>
+                <span>✧</span>
+                <span>collected with heart</span>
+            </div>
+
+        </section>
+
+
+        <!-- DAILY QUOTE -->
+        <section class="daily-section section-container">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">A LITTLE REMINDER FOR YOU</p>
+                    <h2>Quote of the day <span>✿</span></h2>
+                </div>
+
+                <span class="date-label" id="todayDate"></span>
+            </div>
+
+            <div class="daily-card" id="dailyCard">
+
+                <div class="daily-stamp">TODAY'S LITTLE MAGIC</div>
+
+                <span class="quote-mark">“</span>
+
+                <p id="dailyQuote">
+                    You are allowed to bloom slowly.
+                    Flowers never rush their becoming.
+                </p>
+
+                <span class="daily-author" id="dailyAuthor">
+                    — A gentle reminder
+                </span>
+
+                <div class="daily-actions">
+                    <button class="light-button" id="dailyCopy">
+                        ♡ Copy
+                    </button>
+
+                    <button class="light-button" id="dailyShare">
+                        ↗ Share
+                    </button>
+
+                    <button class="light-button" id="dailyDownload">
+                        ↓ Download
+                    </button>
+                </div>
+
+                <div class="daily-flower">✿</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORY SECTION -->
+        <section class="category-section section-container" id="explore">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FOLLOW YOUR FEELINGS</p>
+                    <h2>What does your heart need? <span>♡</span></h2>
+                </div>
+            </div>
+
+            <div class="category-list" id="categoryList">
+
+                <button class="category-chip active" data-category="All">
+                    ✧ All words
+                </button>
+
+                <button class="category-chip" data-category="Love">
+                    ♡ Love
+                </button>
+
+                <button class="category-chip" data-category="Self-love">
+                    🌷 Self-love
+                </button>
+
+                <button class="category-chip" data-category="Healing">
+                    🕊 Healing
+                </button>
+
+                <button class="category-chip" data-category="Motivation">
+                    ✨ Motivation
+                </button>
+
+                <button class="category-chip" data-category="Friendship">
+                    🎀 Friendship
+                </button>
+
+                <button class="category-chip" data-category="Life">
+                    ☁ Life
+                </button>
+
+                <button class="category-chip" data-category="Sadness">
+                    🌙 Sadness
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="search-wrapper">
+
+                <span>⌕</span>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search for a feeling, a word, a little reminder..."
+                    aria-label="Search quotes"
+                >
+
+                <button id="clearSearch" aria-label="Clear search">×</button>
+
+            </div>
+
+
+            <!-- QUOTE GRID -->
+            <div class="quote-grid" id="quoteGrid"></div>
+
+            <div class="no-results" id="noResults">
+                <span>🌸</span>
+                <h3>No little words found.</h3>
+                <p>Try another search or explore a different feeling.</p>
+            </div>
+
+        </section>
+
+
+        <!-- FAVORITES -->
+        <section class="favorites-section section-container" id="favorites">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">A COLLECTION OF YOUR HEART</p>
+                    <h2>Your little favorites <span>♡</span></h2>
+                </div>
+
+                <span class="favorite-count" id="favoriteCount">0 saved</span>
+            </div>
+
+            <div class="quote-grid" id="favoriteGrid"></div>
+
+            <div class="favorite-empty" id="favoriteEmpty">
+                <span>♡</span>
+                <h3>Your collection is waiting.</h3>
+                <p>Save the words that make your heart smile.</p>
+            </div>
+
+        </section>
+
+
+        <!-- CREATE QUOTE -->
+        <section class="create-section section-container" id="create">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR THOUGHTS DESERVE TO BE SEEN</p>
+                    <h2>Put your heart into words <span>✎</span></h2>
+                </div>
+            </div>
+
+            <div class="create-layout">
+
+                <div class="create-form-card">
+
+                    <div class="form-decoration">Dear dreamer, ♡</div>
+
+                    <form id="quoteForm">
+
+                        <label for="customQuote">Your little piece of magic</label>
+
+                        <textarea
+                            id="customQuote"
+                            maxlength="300"
+                            rows="5"
+                            placeholder="Write something beautiful..."
+                            required
+                        ></textarea>
+
+                        <label for="customAuthor">Your name or signature</label>
+
+                        <input
+                            type="text"
+                            id="customAuthor"
+                            maxlength="50"
+                            placeholder="— Someone who feels deeply"
+                        >
+
+                        <label for="customCategory">Choose a category</label>
+
+                        <select id="customCategory">
+                            <option value="Love">Love</option>
+                            <option value="Self-love">Self-love</option>
+                            <option value="Healing">Healing</option>
+                            <option value="Motivation">Motivation</option>
+                            <option value="Friendship">Friendship</option>
+                            <option value="Life">Life</option>
+                            <option value="Sadness">Sadness</option>
+                        </select>
+
+                        <button class="create-button" type="submit">
+                            Add to my collection ♡
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- PREVIEW -->
+                <div class="preview-area">
+
+                    <p class="preview-label">A LITTLE PREVIEW ✧</p>
+
+                    <div class="quote-card preview-card" id="previewCard">
+
+                        <span class="card-decoration">✿</span>
+
+                        <p id="previewText">
+                            Your words will look beautiful here.
+                        </p>
+
+                        <span id="previewAuthor">
+                            — Your signature
+                        </span>
+
+                        <div class="card-bottom">WORDS & WONDER ♡</div>
+
+                    </div>
+
+                    <p class="preview-note">
+                        Your thoughts, your words, your little masterpiece.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="footer-flower">✿</div>
+
+            <h2>words <span>&</span> wonder</h2>
+
+            <p>
+                May you always find the words you need,
+                even on the days you cannot find your own.
+            </p>
+
+            <div class="footer-links">
+                <a href="#home">Back to top ↑</a>
+                <span>♡</span>
+                <span>Made with a little magic</span>
+            </div>
+
+            <small>© 2026 words & wonder. A little corner of the internet.</small>
+
+        </footer>
+
+    </main>
+
+
+    <!-- TOAST MESSAGE -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        ♡ Saved with love!
+    </div>
+
+
+    <!-- DOWNLOAD CARD TEMPLATE -->
+    <div class="download-stage" id="downloadStage">
+        <div class="download-card" id="downloadCard">
+            <span class="download-flower">✿</span>
+            <span class="download-small-label">A LITTLE REMINDER</span>
+            <p id="downloadText"></p>
+            <span id="downloadAuthor"></span>
+            <div class="download-footer">words & wonder ♡</div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
